@@ -2,7 +2,7 @@
 // RAIO has its own worker and cache, with scope /raio/ only.
 // Never delete caches or handle navigations belonging to Do Terrão à Champions.
 const CACHE_PREFIX = 'raio-arena-pwa-';
-const CACHE = CACHE_PREFIX + 'v0.2.1';
+const CACHE = CACHE_PREFIX + 'v0.2.2';
 const BASE = new URL(self.registration.scope);
 const url = p => new URL(p, BASE).href;
 const HOME = url('index.html');
@@ -32,7 +32,7 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
-        const response = await fetch(req, {cache:'no-cache'});
+        const response = await fetch(req, {cache:'no-store'});
         // Cache successful HTML pages only. Avoid caching errors or redirects.
         if (response.ok && !response.redirected && (response.headers.get('content-type') || '').includes('text/html')) {
           await cache.put(HOME, response.clone());
