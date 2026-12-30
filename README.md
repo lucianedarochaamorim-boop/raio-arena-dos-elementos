@@ -1,4 +1,4 @@
-# Arena Legends — versão 0.3.1 (PWA)
+# Arena Legends — versão 0.3.2 (PWA)
 
 Jogo original de luta 2D. Escolha seu próprio lutador para representar você no menu inicial. Troque a seleção no menu ou pause um combate para reiniciá-lo com outro lutador desbloqueado. A Temporada 1 conserva os 10 níveis e Inferno, com três fases. Ao concluir todos os níveis, desbloqueie a Temporada 2: 10 novos adversários e um familiar jogável de cada um após a vitória. A Temporada 3 está reservada para uma futura atualização. A versão 0.2.1 melhora as decisões da IA (defesa, contra-ataques e uso de energia) e eleva moderadamente a vida e o dano dos adversários nas campanhas e lutas rápidas Normal/Difícil; Treinamento e Fácil mantêm os parâmetros anteriores. O progresso das duas temporadas fica separado, preservando os dados salvos anteriores.
 
@@ -6,11 +6,15 @@ A versão 0.2.2 corrige a identificação da versão no menu e inclui um botão 
 
 ## Modo Equipes e Passe
 
-Escolha três lutadores desbloqueados. A IA escolhe três adversários distintos. O vencedor da luta continua com a vida restante e recuperação de 18%; apenas a vitória completa rende 100 XP e 7 coroas. As coroas aumentam a dificuldade (de 1 até 12); derrotas não retiram coroas. O passe gratuito tem 30 níveis (200 XP por nível), recompensas resgatáveis, 10 skins iniciais, 4 arenas e 3 lutadores exclusivos. Novos marcos de coroas aparecem a cada 50. As skins são cosméticas, permanentes e não alteram atributos.
+Escolha três lutadores desbloqueados. A IA escolhe três adversários distintos. O vencedor da luta continua com a vida restante e recuperação de 18%; apenas a vitória completa rende 100 XP e 7 coroas. A dificuldade aumenta continuamente com cada coroa e partida de equipes concluída (de 1 até 12); derrotas retiram até 3 coroas, sem saldo negativo. O passe gratuito tem 30 níveis (200 XP por nível), recompensas resgatáveis, 10 skins iniciais, 4 arenas e 3 lutadores exclusivos. Novos marcos de coroas aparecem a cada 50. As skins são cosméticas, permanentes e não alteram atributos.
 
 ## Versão 0.3.1
 
 Nome de usuário local obrigatório no primeiro acesso (pode ser editado no menu), contagem de coroas em destaque e trilhas horizontais originais do passe e das coroas. Os 18 níveis antes vazios do passe receberam skins inéditas, totalizando 28 novas aparências. Recompensas anteriores, XP, coroas e progresso das temporadas continuam válidos.
+
+## Versão 0.3.2
+
+Cada vitória de equipes rende 100 XP e 7 coroas; cada derrota concluída retira 3 coroas (mínimo zero). Empates não retiram coroas. A dificuldade usa o saldo atual de coroas e o número de partidas concluídas, aumentando gradualmente em vez de saltar a cada 50 coroas. Os marcos de recompensa usam o recorde pessoal de coroas e não são perdidos após derrotas.
 
 ## Publicação no GitHub Pages
 
