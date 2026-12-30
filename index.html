@@ -30,14 +30,14 @@ html,body{touch-action:auto}.screen.panel{touch-action:pan-y}.battle,.touch{touc
 <div id="home" class="screen on">
 <header><div class="brand"><span class="mark">ϟ</span> ARENA LEGENDS <small>O PODER DOS ELEMENTOS</small></div><div class="home-account"><button id="profileEdit" type="button" class="profile-badge" aria-label="Editar nome de usuário"><span id="profileInitial" class="profile-initial">L</span><span class="profile-text"><strong id="profileNick">Lutador</strong><small id="savechip">PROGRESSO LOCAL</small></span></button><button class="crown-stat" id="homeCrownButton" type="button" aria-label="Trilha das coroas"><span class="crown-icon">♛</span><span><strong id="homeCrowns">0</strong><small id="homeRank">Bronze</small></span></button></div></header>
 <div class="hero-copy"><div class="eyebrow"><span></span><b id="welcomeLabel">BEM-VINDO À ARENA</b></div><h1>O poder<br>está em <em>você.</em></h1><p>Escolha seu lutador. Domine os elementos e avance pelas temporadas.</p><div class="intro-buttons"><button class="primary" data-action="campaign"><span>▶</span> Modo história <b>↗</b></button><button data-action="quick">⚔ Luta rápida</button><button data-action="training">◎ Treinamento</button><button data-action="roster" id="changeHero">👤 Trocar lutador</button><button data-action="team" class="team-home">⚔ Equipes 3×3</button><button data-action="pass" class="team-home">🏆 Passe e coroas</button></div><div id="teamChip" class="team-chip"></div></div>
-<div class="hero-label"><small id="heroOrigin">SEU LUTADOR</small><strong id="heroName">ESCOLHA</strong><span id="heroTitle">Escolha quem representa você</span></div><footer><button id="updateGame" class="bare" type="button" title="Verificar atualização sem apagar o progresso" aria-label="Versão 0.3.6. Atualizar jogo">VERSÃO 0.3.6 · ↻ ATUALIZAR</button><button class="bare" data-action="help">COMO JOGAR ?</button><button id="installApp" class="bare" style="color:var(--accent)">⬇ INSTALAR APP</button><button id="soundToggle" class="bare" data-action="sound">🔊 EFEITOS</button></footer></div>
+<div class="hero-label"><small id="heroOrigin">SEU LUTADOR</small><strong id="heroName">ESCOLHA</strong><span id="heroTitle">Escolha quem representa você</span></div><footer><button id="updateGame" class="bare" type="button" title="Verificar atualização sem apagar o progresso" aria-label="Versão 0.3.7. Atualizar jogo">VERSÃO 0.3.7 · ↻ ATUALIZAR</button><button class="bare" data-action="help">COMO JOGAR ?</button><button id="installApp" class="bare" style="color:var(--accent)">⬇ INSTALAR APP</button><button id="soundToggle" class="bare" data-action="sound">🔊 EFEITOS</button></footer></div>
 <div id="profileSetup" class="screen profile-setup">
   <div class="profile-card"><div class="brand mini">ϟ ARENA LEGENDS</div><h2 id="profileHeading">Escolha seu nome de usuário</h2><p>Crie um apelido para a arena. Ele fica salvo neste dispositivo.</p>
   <form id="profileForm"><label for="profileName">NOME DE USUÁRIO</label><input id="profileName" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Ex.: RaioBR" required><p id="profileError" role="alert" aria-live="polite"></p><button id="profileSubmit" class="primary" type="submit">Entrar na arena</button><button id="profileCancel" type="button" class="bare" hidden>Cancelar</button></form></div></div>
 <div id="select" class="screen panel"><header><button class="back" data-action="home">‹ Voltar</button><div class="brand mini">ϟ ARENA LEGENDS</div><span id="modeLabel" class="tag"></span></header><div class="panel-title"><h2 id="selectTitle">Escolha seu lutador</h2><p id="selectHint">Cada lutador domina um estilo diferente.</p></div><div class="filterbar" id="rosterFilter"><button data-filter="available">Disponíveis</button><button data-filter="s1">Temporada 1</button><button data-filter="s2">Temporada 2</button><button data-filter="pass">Exclusivos</button><button data-filter="all">Todos</button></div><div id="rosterGrid" class="roster-grid"></div><div id="fighterDetail" class="detail"></div><div class="panel-actions"><button id="skinPicker" type="button">Skins</button><button id="selectContinue" class="primary">Continuar →</button></div></div>
 <div id="team" class="screen panel reward-panel">
 <header><button class="back" data-action="home">‹ Voltar</button><div class="brand mini">ϟ ARENA LEGENDS</div><span id="rankChip" class="tag"></span></header>
-<div class="panel-title"><h2>Batalha de Equipes</h2><p>Escolha 3 lutadores. Vitória: +7 coroas e 100 XP. Derrota: −3 coroas.</p></div>
+<div class="panel-title"><h2>Batalha de Equipes</h2><p>Escolha 3 lutadores. Vitória: +7 coroas e 100 XP. Derrota: nenhuma coroa perdida.</p></div>
 <div id="teamSlots" class="team-slots"></div><div id="teamRoster" class="team-roster"></div>
 <div class="panel-actions"><button id="teamPass">Passe e coroas</button><button id="teamStart" class="primary" disabled>Escolher 3 lutadores</button></div></div>
 <div id="pass" class="screen panel reward-panel pass-screen">
@@ -144,7 +144,7 @@ const skins=[
 ];
 const passRewards={1:['skin','raio-noir'],3:['skin','kaizen-jade'],5:['arena',22],8:['skin','frost-cristal'],10:['title','Explorador da Arena'],12:['skin','mei-lotus'],15:['skin','titan-aco'],18:['title','Estrela Ascendente'],21:['skin','inferno-azul'],24:['arena',23],27:['title','Guardião das Lendas'],30:['fighter',37],2:['skin','zahara-aurora'],4:['skin','jaguar-esmeralda'],6:['skin','brutal-ferro'],7:['skin','viper-neon'],9:['skin','iron-plasma'],11:['skin','venomira-rubi'],13:['skin','goliath-jade'],14:['skin','phantom-solar'],16:['skin','tempest-noite'],17:['skin','oblivion-ouro'],19:['skin','nemesis-cristal'],20:['skin','vela-vulcao'],22:['skin','lune-lavanda'],23:['skin','cobalto-cobre'],25:['skin','safira-aurora'],26:['skin','brisa-esmeralda'],28:['skin','iris-prisma'],29:['skin','aurien-cosmos']};
 const crownRewards={50:['skin','raio-celeste'],100:['arena',24],150:['fighter',38],200:['skin','inferno-ouro'],250:['title','Campeão das Coroas'],300:['skin','frost-sombra'],350:['arena',25],400:['skin','kaizen-divino'],450:['title','Mestre das Coroas'],500:['fighter',39]};
-const XP_PER_WIN=100,CROWNS_PER_WIN=7,CROWNS_PER_LOSS=3,XP_PER_LEVEL=200;
+const XP_PER_WIN=100,CROWNS_PER_WIN=7,XP_PER_LEVEL=200;
 function rewardAt(track,n){return track==='p'?passRewards[n]:track==='c'?(crownRewards[n]||(n>500&&n%50===0?['title','Lenda · '+n+' coroas']:null)):null}
 function teamDefaults(t={}){if(!t||typeof t!=='object')t={};let integer=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
  let xp=integer(t.xp),crowns=integer(t.crowns),rawClaims=Array.isArray(t.claims)?t.claims:[];
@@ -342,7 +342,7 @@ if(!save.username)openProfile();
 
 function openTeam(preselect=null){teamSelection=Array.isArray(preselect)?preselect.filter((id,i,a)=>unlocked(id)&&a.indexOf(id)===i).slice(0,3):[];screen('team');renderTeam()}
 function renderTeam(){
- $('rankChip').textContent='👑 '+save.team.crowns+' · '+crownRank()+' · DIFICULDADE '+difficultyLabel()+' · v0.3.6';
+ $('rankChip').textContent='👑 '+save.team.crowns+' · '+crownRank()+' · DIFICULDADE '+difficultyLabel()+' · v0.3.7';
  const slots=$('teamSlots');slots.innerHTML='';
  for(let i=0;i<3;i++){let id=teamSelection[i],b=document.createElement('button');b.className=id!==undefined?'filled':'';b.textContent=(i+1)+'. '+(id===undefined?'Escolher lutador':chars[id].n+' ×');b.onclick=()=>{if(id!==undefined){teamSelection.splice(i,1);renderTeam()}};slots.append(b)}
  const list=$('teamRoster'),scroll=list.scrollTop||0;list.innerHTML='';
@@ -373,7 +373,7 @@ function startTeamFight(carry=null){
  if(carry){
  let f=carry.side==='p'?battle.p:battle.e;f.hp=Math.min(f.max,carry.hp+f.max*Math.max(.10,.18-(t.diff-1)*.008));f.energy=Math.min(100,carry.energy);f.usedBoost=carry.usedBoost;
  }
- updateHUD();$('stageLabel').textContent='EQUIPES · DIFICULDADE '+difficultyLabel(t.diff)+' · v0.3.6 · '+arenas[t.aid].n;
+ updateHUD();$('stageLabel').textContent='EQUIPES · DIFICULDADE '+difficultyLabel(t.diff)+' · v0.3.7 · '+arenas[t.aid].n;
  announce('EQUIPE '+(t.pi+1)+' × '+(t.ei+1),1.2)
 }
 function advanceTeam(result){
@@ -387,14 +387,14 @@ function advanceTeam(result){
 }
 function finishTeam(win,draw=false){
  let b=battle,t=teamMatch;if(!b||!t||t.awarded||b.finished)return;t.awarded=true;b.finished=true;paused=true;clearInputs();
- let n=0,lost=0;
+ let n=0;
  if(win){
   save.team.wins++;save.wins++;save.team.xp+=XP_PER_WIN;save.team.crowns+=CROWNS_PER_WIN;save.team.peakCrowns=crownRecord();n=availableRewardCount()
  }else if(!draw){
-  save.team.losses++;lost=Math.min(CROWNS_PER_LOSS,save.team.crowns);save.team.crowns-=lost
+  save.team.losses++; // Losses are counted but never remove crowns.
  }else save.team.draws++;
  persist();
- const msg=win?'Sua equipe venceu! +100 XP e +7 coroas.\n👑 '+save.team.crowns+' · '+crownRank()+'\nPróxima dificuldade: '+difficultyLabel()+(n?'\n'+n+' recompensa(s) para resgatar!':''):draw?'Empate. Nenhuma coroa foi perdida.\n👑 '+save.team.crowns+' · '+crownRank():'Sua equipe perdeu. '+(lost?'−'+lost+' coroas.':'Sem coroas para perder.')+'\n👑 '+save.team.crowns+' · '+crownRank()+'\nXP e recompensas permanecem. Próxima dificuldade: '+difficultyLabel();
+ const msg=win?'Sua equipe venceu! +100 XP e +7 coroas.\n👑 '+save.team.crowns+' · '+crownRank()+'\nPróxima dificuldade: '+difficultyLabel()+(n?'\n'+n+' recompensa(s) para resgatar!':''):draw?'Empate. Nenhuma coroa foi perdida.\n👑 '+save.team.crowns+' · '+crownRank():'Sua equipe perdeu. Nenhuma coroa foi perdida.'+'\n👑 '+save.team.crowns+' · '+crownRank()+'\nXP e recompensas permanecem. Próxima dificuldade: '+difficultyLabel();
  modal(win?'🏆':'⚔',win?'Vitória da equipe!':draw?'Empate':'Derrota da equipe',msg,[['Jogar novamente',()=>startTeam(t.players),true],['Passe e coroas',()=>openPass()],['Trocar equipe',()=>openTeam(t.players)],['Menu',()=>screen('home')]])
 }
 function rewardName(r){if(r[0]==='skin')return skins.find(s=>s.key===r[1]).n+' · '+chars[skins.find(s=>s.key===r[1]).id].n;if(r[0]==='fighter')return chars[r[1]].n;if(r[0]==='arena')return arenas[r[1]].n;return r[1]}
@@ -712,7 +712,7 @@ requestAnimationFrame(loop);
   // A manual update reloads the same origin, never deleting the local save.
   const updateButton=document.getElementById('updateGame');
   let registration=null;
-  const showUpdate=()=>{if(updateButton){updateButton.classList.add('new-release');updateButton.textContent='VERSÃO 0.3.6 · ↻ RECARREGAR';}};
+  const showUpdate=()=>{if(updateButton){updateButton.classList.add('new-release');updateButton.textContent='VERSÃO 0.3.7 · ↻ RECARREGAR';}};
   if(updateButton)updateButton.addEventListener('click',()=>{
     if(navigator.onLine===false){modal('↻','Sem conexão','Conecte-se à internet para procurar uma atualização. Seu progresso está salvo.',[['Entendi',closeModal,true]]);return;}
     persist();

@@ -1,4 +1,4 @@
-# Arena Legends — versão 0.3.6 (PWA)
+# Arena Legends — versão 0.3.7 (PWA)
 
 Jogo original de luta 2D. Escolha seu próprio lutador para representar você no menu inicial. Troque a seleção no menu ou pause um combate para reiniciá-lo com outro lutador desbloqueado. A Temporada 1 conserva os 10 níveis e Inferno, com três fases. Ao concluir todos os níveis, desbloqueie a Temporada 2: 10 novos adversários e um familiar jogável de cada um após a vitória. A Temporada 3 está reservada para uma futura atualização. A versão 0.2.1 melhora as decisões da IA (defesa, contra-ataques e uso de energia) e eleva moderadamente a vida e o dano dos adversários nas campanhas e lutas rápidas Normal/Difícil; Treinamento e Fácil mantêm os parâmetros anteriores. O progresso das duas temporadas fica separado, preservando os dados salvos anteriores.
 
@@ -6,7 +6,7 @@ A versão 0.2.2 corrige a identificação da versão no menu e inclui um botão 
 
 ## Modo Equipes e Passe
 
-Escolha três lutadores desbloqueados. A IA escolhe três adversários distintos. O vencedor da luta continua com a vida restante e recuperação de 18%; apenas a vitória completa rende 100 XP e 7 coroas. A dificuldade aumenta continuamente com cada coroa e partida de equipes concluída (de 1 até 12); derrotas retiram até 3 coroas, sem saldo negativo. O passe gratuito tem 30 níveis (200 XP por nível), recompensas resgatáveis, 10 skins iniciais, 4 arenas e 3 lutadores exclusivos. Novos marcos de coroas aparecem a cada 50. As skins são cosméticas, permanentes e não alteram atributos.
+Escolha três lutadores desbloqueados. A IA escolhe três adversários distintos. O vencedor da luta continua com a vida restante e recuperação gradual conforme a dificuldade; apenas a vitória completa rende 100 XP e 7 coroas. A dificuldade aumenta continuamente com cada coroa e partida de equipes concluída (de 1 até 12); derrotas e empates não retiram coroas. O passe gratuito tem 30 níveis (200 XP por nível), recompensas resgatáveis, 10 skins iniciais, 4 arenas e 3 lutadores exclusivos. Novos marcos de coroas aparecem a cada 50. As skins são cosméticas, permanentes e não alteram atributos.
 
 ## Versão 0.3.1
 
@@ -57,3 +57,7 @@ O arquivo index.html mantém a lógica de combate e o identificador dos dados sa
 
 - Reescala toda a curva do modo Equipes: cerca de 2,2/12 em 100 coroas, 4,3/12 em 500 e 6,4/12 em 1.000 (equivalente ao desafio anterior de cerca de 110 coroas, para uma trajetória com poucas derrotas). Cada coroa e partida continua influenciando a dificuldade; oponentes ainda aprendem a esquivar de socos repetidos.
 - Sem alterações nos atributos base, nos demais modos, nas recompensas, nas coroas ou no progresso salvo.
+
+## Versão 0.3.7
+
+- Derrotas e empates no modo Equipes não removem coroas. Vitória completa continua rendendo +7 coroas e +100 XP; derrotas continuam registradas, sem alteração retroativa dos saldos, e não removem XP, skins ou recompensas. A curva de dificuldade e os saves são preservados.
