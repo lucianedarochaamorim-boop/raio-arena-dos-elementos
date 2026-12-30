@@ -2,11 +2,11 @@
 // RAIO has its own worker and cache, with scope /raio/ only.
 // Never delete caches or handle navigations belonging to Do Terrão à Champions.
 const CACHE_PREFIX = 'raio-arena-pwa-';
-const CACHE = CACHE_PREFIX + 'v0.4.0';
+const CACHE = CACHE_PREFIX + 'v0.4.1';
 const BASE = new URL(self.registration.scope);
 const url = p => new URL(p, BASE).href;
 const HOME = url('index.html');
-const ASSETS = ['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'].map(url);
+const ASSETS = ['index.html','manifest.json','kronix-icon-192.png','kronix-icon-512.png','kronix-icon-maskable-512.png'].map(url);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -46,6 +46,24 @@ self.addEventListener('fetch', event => {
     return;
   }
   const canonical = requestURL.origin + requestURL.pathname;
+  // The browser may check the manifest while an existing PWA is installed.
+  // Fetch it online, never prefer an obsolete cached app identity.
+  if (canonical === url('manifest.json')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response=await fetch(req,{cache:'no-store'});
+        if (response.ok && !response.redirected) {
+          await cache.put(canonical,response.clone());
+          return response;
+        }
+        return (await cache.match(canonical)) || response;
+      } catch {
+        return (await cache.match(canonical)) || new Response('{}',{status:503,headers:{'content-type':'application/manifest+json'}});
+      }
+    })());
+    return;
+  }
   if (ASSETS.includes(canonical)) {
     event.respondWith((async () => {
       const cache=await caches.open(CACHE);
