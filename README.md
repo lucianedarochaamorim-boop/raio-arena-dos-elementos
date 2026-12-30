@@ -1,4 +1,4 @@
-# Arena Legends — versão 0.3.5 (PWA)
+# Arena Legends — versão 0.3.6 (PWA)
 
 Jogo original de luta 2D. Escolha seu próprio lutador para representar você no menu inicial. Troque a seleção no menu ou pause um combate para reiniciá-lo com outro lutador desbloqueado. A Temporada 1 conserva os 10 níveis e Inferno, com três fases. Ao concluir todos os níveis, desbloqueie a Temporada 2: 10 novos adversários e um familiar jogável de cada um após a vitória. A Temporada 3 está reservada para uma futura atualização. A versão 0.2.1 melhora as decisões da IA (defesa, contra-ataques e uso de energia) e eleva moderadamente a vida e o dano dos adversários nas campanhas e lutas rápidas Normal/Difícil; Treinamento e Fácil mantêm os parâmetros anteriores. O progresso das duas temporadas fica separado, preservando os dados salvos anteriores.
 
@@ -52,3 +52,8 @@ O arquivo index.html mantém a lógica de combate e o identificador dos dados sa
 
 - Ajuste fino do 3×3: curva de coroas ligeiramente mais suave, resistência e dano dos rivais um pouco menores, mais tempo para reagir e recuperação de vida levemente maior entre confrontos.
 - Mantém esquivas e contra-ataques adaptativos contra socos repetidos, recompensas e progresso.
+
+## Versão 0.3.6
+
+- Reescala toda a curva do modo Equipes: cerca de 2,2/12 em 100 coroas, 4,3/12 em 500 e 6,4/12 em 1.000 (equivalente ao desafio anterior de cerca de 110 coroas, para uma trajetória com poucas derrotas). Cada coroa e partida continua influenciando a dificuldade; oponentes ainda aprendem a esquivar de socos repetidos.
+- Sem alterações nos atributos base, nos demais modos, nas recompensas, nas coroas ou no progresso salvo.
