@@ -30,7 +30,7 @@ html,body{touch-action:auto}.screen.panel{touch-action:pan-y}.battle,.touch{touc
 <div id="home" class="screen on">
 <header><div class="brand"><span class="mark">ϟ</span> ARENA LEGENDS <small>O PODER DOS ELEMENTOS</small></div><div class="home-account"><button id="profileEdit" type="button" class="profile-badge" aria-label="Editar nome de usuário"><span id="profileInitial" class="profile-initial">L</span><span class="profile-text"><strong id="profileNick">Lutador</strong><small id="savechip">PROGRESSO LOCAL</small></span></button><button class="crown-stat" id="homeCrownButton" type="button" aria-label="Trilha das coroas"><span class="crown-icon">♛</span><span><strong id="homeCrowns">0</strong><small id="homeRank">Bronze</small></span></button></div></header>
 <div class="hero-copy"><div class="eyebrow"><span></span><b id="welcomeLabel">BEM-VINDO À ARENA</b></div><h1>O poder<br>está em <em>você.</em></h1><p>Escolha seu lutador. Domine os elementos e avance pelas temporadas.</p><div class="intro-buttons"><button class="primary" data-action="campaign"><span>▶</span> Modo história <b>↗</b></button><button data-action="quick">⚔ Luta rápida</button><button data-action="training">◎ Treinamento</button><button data-action="roster" id="changeHero">👤 Trocar lutador</button><button data-action="team" class="team-home">⚔ Equipes 3×3</button><button data-action="pass" class="team-home">🏆 Passe e coroas</button></div><div id="teamChip" class="team-chip"></div></div>
-<div class="hero-label"><small id="heroOrigin">SEU LUTADOR</small><strong id="heroName">ESCOLHA</strong><span id="heroTitle">Escolha quem representa você</span></div><footer><button id="updateGame" class="bare" type="button" title="Verificar atualização sem apagar o progresso" aria-label="Versão 0.3.4. Atualizar jogo">VERSÃO 0.3.4 · ↻ ATUALIZAR</button><button class="bare" data-action="help">COMO JOGAR ?</button><button id="installApp" class="bare" style="color:var(--accent)">⬇ INSTALAR APP</button><button id="soundToggle" class="bare" data-action="sound">🔊 EFEITOS</button></footer></div>
+<div class="hero-label"><small id="heroOrigin">SEU LUTADOR</small><strong id="heroName">ESCOLHA</strong><span id="heroTitle">Escolha quem representa você</span></div><footer><button id="updateGame" class="bare" type="button" title="Verificar atualização sem apagar o progresso" aria-label="Versão 0.3.5. Atualizar jogo">VERSÃO 0.3.5 · ↻ ATUALIZAR</button><button class="bare" data-action="help">COMO JOGAR ?</button><button id="installApp" class="bare" style="color:var(--accent)">⬇ INSTALAR APP</button><button id="soundToggle" class="bare" data-action="sound">🔊 EFEITOS</button></footer></div>
 <div id="profileSetup" class="screen profile-setup">
   <div class="profile-card"><div class="brand mini">ϟ ARENA LEGENDS</div><h2 id="profileHeading">Escolha seu nome de usuário</h2><p>Crie um apelido para a arena. Ele fica salvo neste dispositivo.</p>
   <form id="profileForm"><label for="profileName">NOME DE USUÁRIO</label><input id="profileName" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Ex.: RaioBR" required><p id="profileError" role="alert" aria-live="polite"></p><button id="profileSubmit" class="primary" type="submit">Entrar na arena</button><button id="profileCancel" type="button" class="bare" hidden>Cancelar</button></form></div></div>
@@ -162,7 +162,7 @@ function passLevel(){return Math.min(30,Math.floor(save.team.xp/XP_PER_LEVEL))}
 function crownRank(c=save.team.crowns){return c>=1000?'Imortal':c>=500?'Lenda':c>=400?'Mestre':c>=300?'Diamante':c>=200?'Platina':c>=100?'Ouro':c>=50?'Prata':'Bronze'}
 // Every crown and completed team match contributes to continuous AI difficulty, not just milestones.
 function teamDifficulty(c=save.team.crowns,played=save.team.wins+save.team.losses+save.team.draws){
- let x=Math.max(0,c)/18+Math.max(0,played)/120;
+ let x=Math.max(0,c)/21+Math.max(0,played)/120;
  return x<=7.5?1+x:Math.min(12,8.5+3.5*(1-Math.exp(-(x-7.5)/3.3)));
 }
 function difficultyLabel(d=teamDifficulty()){return d.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'/12'}
@@ -339,7 +339,7 @@ if(!save.username)openProfile();
 
 function openTeam(preselect=null){teamSelection=Array.isArray(preselect)?preselect.filter((id,i,a)=>unlocked(id)&&a.indexOf(id)===i).slice(0,3):[];screen('team');renderTeam()}
 function renderTeam(){
- $('rankChip').textContent='👑 '+save.team.crowns+' · '+crownRank()+' · DIFICULDADE '+difficultyLabel()+' · v0.3.4';
+ $('rankChip').textContent='👑 '+save.team.crowns+' · '+crownRank()+' · DIFICULDADE '+difficultyLabel()+' · v0.3.5';
  const slots=$('teamSlots');slots.innerHTML='';
  for(let i=0;i<3;i++){let id=teamSelection[i],b=document.createElement('button');b.className=id!==undefined?'filled':'';b.textContent=(i+1)+'. '+(id===undefined?'Escolher lutador':chars[id].n+' ×');b.onclick=()=>{if(id!==undefined){teamSelection.splice(i,1);renderTeam()}};slots.append(b)}
  const list=$('teamRoster'),scroll=list.scrollTop||0;list.innerHTML='';
@@ -368,9 +368,9 @@ function startTeamFight(carry=null){
  const t=teamMatch;if(!t||t.pi>=3||t.ei>=3)return;
  startBattle(t.players[t.pi],t.rivals[t.ei],t.aid,t.diff,'team');
  if(carry){
- let f=carry.side==='p'?battle.p:battle.e;f.hp=Math.min(f.max,carry.hp+f.max*Math.max(.08,.18-(t.diff-1)*.012));f.energy=Math.min(100,carry.energy);f.usedBoost=carry.usedBoost;
+ let f=carry.side==='p'?battle.p:battle.e;f.hp=Math.min(f.max,carry.hp+f.max*Math.max(.10,.18-(t.diff-1)*.008));f.energy=Math.min(100,carry.energy);f.usedBoost=carry.usedBoost;
  }
- updateHUD();$('stageLabel').textContent='EQUIPES · DIFICULDADE '+difficultyLabel(t.diff)+' · v0.3.4 · '+arenas[t.aid].n;
+ updateHUD();$('stageLabel').textContent='EQUIPES · DIFICULDADE '+difficultyLabel(t.diff)+' · v0.3.5 · '+arenas[t.aid].n;
  announce('EQUIPE '+(t.pi+1)+' × '+(t.ei+1),1.2)
 }
 function advanceTeam(result){
@@ -479,8 +479,8 @@ const moves={
 };
 // Preserve player attributes and beginner/training tuning; increase campaign challenge gradually.
 function isChallenge(diff,m){return m==='campaign'||m==='team'||m==='quick'&&diff>0}
-function enemyMaxHP(id,level,m){let ch=chars[id],base=100+(ch.def-5)*2+([16,26].includes(id)?13:0);if(m==='team')return base+3+level*5.4;return base+level*2.6+(isChallenge(level,m)?([16,26].includes(id)&&m==='campaign'?2+.15*level:3+.5*level):0)}
-function enemyDamageScale(diff,m,boss=false){return m==='team'?.69+diff*.078:isChallenge(diff,m)?(boss?.59+diff*.046:.63+diff*.048):.57+diff*.046}
+function enemyMaxHP(id,level,m){let ch=chars[id],base=100+(ch.def-5)*2+([16,26].includes(id)?13:0);if(m==='team')return base+3+level*5.0;return base+level*2.6+(isChallenge(level,m)?([16,26].includes(id)&&m==='campaign'?2+.15*level:3+.5*level):0)}
+function enemyDamageScale(diff,m,boss=false){return m==='team'?.69+diff*.073:isChallenge(diff,m)?(boss?.59+diff*.046:.63+diff*.048):.57+diff*.046}
 function makeF(id,x,side,level,isPlayer=false,m='quick'){let ch=isPlayer?appearance(id):chars[id],hp=isPlayer?100+(ch.def-5)*2:enemyMaxHP(id,level,m);return{id,ch,x,y:FLOOR,vy:0,vx:0,face:side,hp,max:hp,energy:!isPlayer&&m==='team'?Math.min(30,Math.max(0,(level-1)*3)):0,pose:'idle',action:null,actionTime:0,hit:0,stun:0,guard:false,crouch:false,boost:0,usedBoost:false,slow:0,cool:0,aiTime:0,combo:0,comboTime:0,phase:0,score:0,gotHit:false,perfectGuard:0}}
 function startBattle(pid,eid,aid,diff,m,si=0,stage=aid){screen('battleUI');mode=m;paused=false;particles=[];projectiles=[];shake=0;battle={pid,eid,aid,diff,mode:m,season:si,stage,boss:m==='campaign'&&stage===9,p:makeF(pid,435,1,0,true),e:makeF(eid,845,-1,diff,false,m),round:1,timer:60,ready:1.2,finished:false,roundOver:0,roundResult:null,phase:0,training:m==='training',time:0, damageDealt:0};if(battle.training){battle.p.energy=100;battle.e.energy=0}if([15,25].includes(eid))battle.e.ch={...chars[eid],color:chars[pid].color,accent:chars[pid].accent,power:chars[pid].power,ability:'Reflexo: '+chars[pid].ability,ult:'Eco: '+chars[pid].ult,copy:pid};$('pName').textContent=chars[pid].n.toUpperCase();$('eName').textContent=chars[eid].n.toUpperCase();portrait($('pPortrait'),pid);portrait($('ePortrait'),eid,false,null);$('stageLabel').textContent=(m==='training'?'TREINAMENTO • ':m==='campaign'?'T'+(si+1)+' · NÍVEL '+(stage+1)+' • ':'')+arenas[aid].n;announce('PREPARE-SE',1.2);updateHUD();sfx('click')}
 function announce(s,t=1){$('announcement').textContent=s;$('announcement').style.opacity=1;announcementTime=t}
@@ -544,9 +544,9 @@ function teamAI(e,p,dt){
  if(diff>=2.5&&repeatedPunch&&p.action==='punch'&&!p.fired&&p.actionTime>0&&p.actionTime<moves.punch.start&&
     grounded&&aligned&&d<185&&!e.action&&e.stun<=0&&e.teamReadCooldown<=0&&e.teamReadSerial!==p.teamMoveSerial){
   e.teamReadSerial=p.teamMoveSerial;
-  if(Math.random()<Math.min(.94,.20+.09*diff+.035*Math.min(6,p.teamRepeat-2))){
+  if(Math.random()<Math.min(.90,.19+.076*diff+.035*Math.min(6,p.teamRepeat-2))){
    e.teamDuckUntil=battle.time+.16+rnd(.025,.055);
-   e.teamReadCooldown=Math.max(.56,1.12-diff*.042)+rnd(.02,.08);
+   e.teamReadCooldown=Math.max(.65,1.20-diff*.040)+rnd(.02,.08);
    e.teamCounter=true;e.aiGuard=false;return {crouch:true};
   }
  }
@@ -555,7 +555,7 @@ function teamAI(e,p,dt){
   e.aiGuard=false;e.aiTime=Math.min(e.aiTime,.02);
  }else if(e.aiTime<=0){
   const wasGuard=!!e.aiGuard;e.aiGuard=false;
-  e.aiTime=Math.max(.08,.47-diff*.036)+rnd(.025,.065);
+  e.aiTime=Math.max(.10,.49-diff*.034)+rnd(.025,.075);
   const pMove=p.action&&moves[p.action];
   const windup=!!(pMove&&!p.fired&&aligned&&d<(pMove.range*1.19+35));
   const incoming=projectiles.some(pr=>pr.owner===p&&pr.vx*(e.x-pr.x)>0&&Math.abs(e.x-pr.x)<Math.abs(pr.vx)*.30&&Math.abs(pr.y-(e.y-108))<pr.r+45);
@@ -642,7 +642,7 @@ function tickF(f,def,control,dt){f.cool=Math.max(0,f.cool-dt);f.stun=Math.max(0,
  if(!f.action&&f.stun<=0){f.face=f.x<def.x?1:-1}
  movement(f,control,dt);
  if(f.action&&f.stun<=0){let m=moves[f.action];f.actionTime+=dt;if(!f.fired&&f.actionTime>=m.start){f.fired=true;fire(f,def,f.action)}
- if(f.actionTime>=m.duration){f.cool=.065;f.action=null;f.actionTime=0}}
+ if(f.actionTime>=m.duration){f.cool=battle.mode==='team'&&f===battle.e?.105+(12-battle.diff)*.006:.065;f.action=null;f.actionTime=0}}
 }
 function resolveCollision(){let {p,e}=battle;if(Math.abs(p.y-e.y)<80&&Math.abs(p.x-e.x)<78){let mid=(p.x+e.x)/2,dir=p.x<=e.x?-1:1;p.x=clamp(mid+dir*39,67,W-67);e.x=clamp(mid-dir*39,67,W-67);if(Math.abs(e.x-p.x)<78){if(p.x<e.x){if(p.x===67)e.x=145;else p.x=W-145}else{if(e.x===67)p.x=145;else e.x=W-145}}}}
 function tickProjectiles(dt){for(let j=projectiles.length-1;j>=0;j--){let pr=projectiles[j];pr.x+=pr.vx*dt;pr.ttl-=dt;if(pr.ttl<=0||pr.x<0||pr.x>W){projectiles.splice(j,1);continue}let d=pr.target;if(Math.abs(pr.x-d.x)<pr.r+28&&Math.abs(pr.y-(d.y-(d.crouch?65:108)))<pr.r+38){hit(pr.owner,d,pr.damage,pr.stun,pr.type,pr.color,pr.x-Math.sign(pr.vx)*45);projectiles.splice(j,1);continue}for(let k=j-1;k>=0;k--){let other=projectiles[k];if(other.owner!==pr.owner&&Math.hypot(other.x-pr.x,other.y-pr.y)<other.r+pr.r){spawnParticles((other.x+pr.x)/2,pr.y,'#fff9c8',20);projectiles.splice(j,1);projectiles.splice(k,1);j--;break}}}}
@@ -709,7 +709,7 @@ requestAnimationFrame(loop);
   // A manual update reloads the same origin, never deleting the local save.
   const updateButton=document.getElementById('updateGame');
   let registration=null;
-  const showUpdate=()=>{if(updateButton){updateButton.classList.add('new-release');updateButton.textContent='VERSÃO 0.3.4 · ↻ RECARREGAR';}};
+  const showUpdate=()=>{if(updateButton){updateButton.classList.add('new-release');updateButton.textContent='VERSÃO 0.3.5 · ↻ RECARREGAR';}};
   if(updateButton)updateButton.addEventListener('click',()=>{
     if(navigator.onLine===false){modal('↻','Sem conexão','Conecte-se à internet para procurar uma atualização. Seu progresso está salvo.',[['Entendi',closeModal,true]]);return;}
     persist();

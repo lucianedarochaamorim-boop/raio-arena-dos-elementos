@@ -2,7 +2,7 @@
 // RAIO has its own worker and cache, with scope /raio/ only.
 // Never delete caches or handle navigations belonging to Do Terrão à Champions.
 const CACHE_PREFIX = 'raio-arena-pwa-';
-const CACHE = CACHE_PREFIX + 'v0.3.4';
+const CACHE = CACHE_PREFIX + 'v0.3.5';
 const BASE = new URL(self.registration.scope);
 const url = p => new URL(p, BASE).href;
 const HOME = url('index.html');
