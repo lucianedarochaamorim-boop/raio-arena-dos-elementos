@@ -2,7 +2,7 @@
 // RAIO has its own worker and cache, with scope /raio/ only.
 // Never delete caches or handle navigations belonging to Do Terrão à Champions.
 const CACHE_PREFIX = 'raio-arena-pwa-';
-const CACHE = CACHE_PREFIX + 'v0.3.7';
+const CACHE = CACHE_PREFIX + 'v0.4.0';
 const BASE = new URL(self.registration.scope);
 const url = p => new URL(p, BASE).href;
 const HOME = url('index.html');
@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
         }
         return (await cache.match(HOME)) || response;
       } catch {
-        return (await cache.match(HOME)) || new Response('Arena Legends precisa de uma primeira conexão para instalar.', {status:503,headers:{'content-type':'text/plain;charset=utf-8'}});
+        return (await cache.match(HOME)) || new Response('Kronix precisa de uma primeira conexão para instalar.', {status:503,headers:{'content-type':'text/plain;charset=utf-8'}});
       }
     })());
     return;

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Arena Legends",
-  "short_name": "Arena Legends",
-  "description": "Escolha seu lutador, domine os elementos e desbloqueie novos personagens em temporadas de luta 2D.",
+  "name": "Kronix",
+  "short_name": "Kronix",
+  "description": "Kronix — jogo de luta 2D. Escolha seu lutador, domine os elementos, conquiste coroas e desbloqueie personagens.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

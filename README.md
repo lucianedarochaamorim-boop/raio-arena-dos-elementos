@@ -1,4 +1,4 @@
-# Arena Legends — versão 0.3.7 (PWA)
+# Kronix — versão 0.4.0 (PWA)
 
 Jogo original de luta 2D. Escolha seu próprio lutador para representar você no menu inicial. Troque a seleção no menu ou pause um combate para reiniciá-lo com outro lutador desbloqueado. A Temporada 1 conserva os 10 níveis e Inferno, com três fases. Ao concluir todos os níveis, desbloqueie a Temporada 2: 10 novos adversários e um familiar jogável de cada um após a vitória. A Temporada 3 está reservada para uma futura atualização. A versão 0.2.1 melhora as decisões da IA (defesa, contra-ataques e uso de energia) e eleva moderadamente a vida e o dano dos adversários nas campanhas e lutas rápidas Normal/Difícil; Treinamento e Fácil mantêm os parâmetros anteriores. O progresso das duas temporadas fica separado, preservando os dados salvos anteriores.
 
@@ -61,3 +61,9 @@ O arquivo index.html mantém a lógica de combate e o identificador dos dados sa
 ## Versão 0.3.7
 
 - Derrotas e empates no modo Equipes não removem coroas. Vitória completa continua rendendo +7 coroas e +100 XP; derrotas continuam registradas, sem alteração retroativa dos saldos, e não removem XP, skins ou recompensas. A curva de dificuldade e os saves são preservados.
+
+## Versão 0.4.0
+
+- O Arena Legends agora se chama Kronix. Nova marca original: coroa dourada de três pontas com fogo, eletricidade e gelo; ícones de instalação e cabeçalhos renovados.
+- Mantém o URL, o identificador do aplicativo, o escopo do PWA e o armazenamento local existentes, evitando criar uma nova instalação ou perder os saves. A identidade visual pode demorar a aparecer no ícone já instalado, conforme o navegador.
+- Nenhuma alteração nas regras de combate, no progresso ou nas recompensas.
