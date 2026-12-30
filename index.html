@@ -30,7 +30,7 @@ html,body{touch-action:auto}.screen.panel{touch-action:pan-y}.battle,.touch{touc
 <div id="home" class="screen on">
 <header><div class="brand"><span class="mark">ϟ</span> ARENA LEGENDS <small>O PODER DOS ELEMENTOS</small></div><div class="home-account"><button id="profileEdit" type="button" class="profile-badge" aria-label="Editar nome de usuário"><span id="profileInitial" class="profile-initial">L</span><span class="profile-text"><strong id="profileNick">Lutador</strong><small id="savechip">PROGRESSO LOCAL</small></span></button><button class="crown-stat" id="homeCrownButton" type="button" aria-label="Trilha das coroas"><span class="crown-icon">♛</span><span><strong id="homeCrowns">0</strong><small id="homeRank">Bronze</small></span></button></div></header>
 <div class="hero-copy"><div class="eyebrow"><span></span><b id="welcomeLabel">BEM-VINDO À ARENA</b></div><h1>O poder<br>está em <em>você.</em></h1><p>Escolha seu lutador. Domine os elementos e avance pelas temporadas.</p><div class="intro-buttons"><button class="primary" data-action="campaign"><span>▶</span> Modo história <b>↗</b></button><button data-action="quick">⚔ Luta rápida</button><button data-action="training">◎ Treinamento</button><button data-action="roster" id="changeHero">👤 Trocar lutador</button><button data-action="team" class="team-home">⚔ Equipes 3×3</button><button data-action="pass" class="team-home">🏆 Passe e coroas</button></div><div id="teamChip" class="team-chip"></div></div>
-<div class="hero-label"><small id="heroOrigin">SEU LUTADOR</small><strong id="heroName">ESCOLHA</strong><span id="heroTitle">Escolha quem representa você</span></div><footer><button id="updateGame" class="bare" type="button" title="Verificar atualização sem apagar o progresso" aria-label="Versão 0.3.3. Atualizar jogo">VERSÃO 0.3.3 · ↻ ATUALIZAR</button><button class="bare" data-action="help">COMO JOGAR ?</button><button id="installApp" class="bare" style="color:var(--accent)">⬇ INSTALAR APP</button><button id="soundToggle" class="bare" data-action="sound">🔊 EFEITOS</button></footer></div>
+<div class="hero-label"><small id="heroOrigin">SEU LUTADOR</small><strong id="heroName">ESCOLHA</strong><span id="heroTitle">Escolha quem representa você</span></div><footer><button id="updateGame" class="bare" type="button" title="Verificar atualização sem apagar o progresso" aria-label="Versão 0.3.4. Atualizar jogo">VERSÃO 0.3.4 · ↻ ATUALIZAR</button><button class="bare" data-action="help">COMO JOGAR ?</button><button id="installApp" class="bare" style="color:var(--accent)">⬇ INSTALAR APP</button><button id="soundToggle" class="bare" data-action="sound">🔊 EFEITOS</button></footer></div>
 <div id="profileSetup" class="screen profile-setup">
   <div class="profile-card"><div class="brand mini">ϟ ARENA LEGENDS</div><h2 id="profileHeading">Escolha seu nome de usuário</h2><p>Crie um apelido para a arena. Ele fica salvo neste dispositivo.</p>
   <form id="profileForm"><label for="profileName">NOME DE USUÁRIO</label><input id="profileName" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Ex.: RaioBR" required><p id="profileError" role="alert" aria-live="polite"></p><button id="profileSubmit" class="primary" type="submit">Entrar na arena</button><button id="profileCancel" type="button" class="bare" hidden>Cancelar</button></form></div></div>
@@ -162,7 +162,7 @@ function passLevel(){return Math.min(30,Math.floor(save.team.xp/XP_PER_LEVEL))}
 function crownRank(c=save.team.crowns){return c>=1000?'Imortal':c>=500?'Lenda':c>=400?'Mestre':c>=300?'Diamante':c>=200?'Platina':c>=100?'Ouro':c>=50?'Prata':'Bronze'}
 // Every crown and completed team match contributes to continuous AI difficulty, not just milestones.
 function teamDifficulty(c=save.team.crowns,played=save.team.wins+save.team.losses+save.team.draws){
- let x=Math.max(0,c)/20+Math.max(0,played)/120;
+ let x=Math.max(0,c)/18+Math.max(0,played)/120;
  return x<=7.5?1+x:Math.min(12,8.5+3.5*(1-Math.exp(-(x-7.5)/3.3)));
 }
 function difficultyLabel(d=teamDifficulty()){return d.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'/12'}
@@ -339,7 +339,7 @@ if(!save.username)openProfile();
 
 function openTeam(preselect=null){teamSelection=Array.isArray(preselect)?preselect.filter((id,i,a)=>unlocked(id)&&a.indexOf(id)===i).slice(0,3):[];screen('team');renderTeam()}
 function renderTeam(){
- $('rankChip').textContent='👑 '+save.team.crowns+' · '+crownRank()+' · DIFICULDADE '+difficultyLabel();
+ $('rankChip').textContent='👑 '+save.team.crowns+' · '+crownRank()+' · DIFICULDADE '+difficultyLabel()+' · v0.3.4';
  const slots=$('teamSlots');slots.innerHTML='';
  for(let i=0;i<3;i++){let id=teamSelection[i],b=document.createElement('button');b.className=id!==undefined?'filled':'';b.textContent=(i+1)+'. '+(id===undefined?'Escolher lutador':chars[id].n+' ×');b.onclick=()=>{if(id!==undefined){teamSelection.splice(i,1);renderTeam()}};slots.append(b)}
  const list=$('teamRoster'),scroll=list.scrollTop||0;list.innerHTML='';
@@ -368,9 +368,9 @@ function startTeamFight(carry=null){
  const t=teamMatch;if(!t||t.pi>=3||t.ei>=3)return;
  startBattle(t.players[t.pi],t.rivals[t.ei],t.aid,t.diff,'team');
  if(carry){
- let f=carry.side==='p'?battle.p:battle.e;f.hp=Math.min(f.max,carry.hp+f.max*.18);f.energy=Math.min(100,carry.energy);f.usedBoost=carry.usedBoost;
+ let f=carry.side==='p'?battle.p:battle.e;f.hp=Math.min(f.max,carry.hp+f.max*Math.max(.08,.18-(t.diff-1)*.012));f.energy=Math.min(100,carry.energy);f.usedBoost=carry.usedBoost;
  }
- updateHUD();$('stageLabel').textContent='EQUIPES · DIFICULDADE '+difficultyLabel(t.diff)+' · '+arenas[t.aid].n;
+ updateHUD();$('stageLabel').textContent='EQUIPES · DIFICULDADE '+difficultyLabel(t.diff)+' · v0.3.4 · '+arenas[t.aid].n;
  announce('EQUIPE '+(t.pi+1)+' × '+(t.ei+1),1.2)
 }
 function advanceTeam(result){
@@ -486,7 +486,7 @@ function startBattle(pid,eid,aid,diff,m,si=0,stage=aid){screen('battleUI');mode=
 function announce(s,t=1){$('announcement').textContent=s;$('announcement').style.opacity=1;announcementTime=t}
 function pause(){if(!battle||battle.finished||paused)return;paused=true;clearInputs();if(battle.mode==='team'){let t=teamMatch;modal('Ⅱ','Equipe pausada','As recompensas são creditadas somente ao vencer a batalha completa.',[['Continuar',resume,true],['Reiniciar equipe',()=>startTeam(t.players)],['Trocar equipe',()=>openTeam(t.players)],['Sair',()=>screen('home')]]);return}modal('Ⅱ','Jogo pausado','Seu progresso na campanha está salvo até o último nível concluído.',[['Continuar',resume,true],['Reiniciar',()=>startBattle(battle.pid,battle.eid,battle.aid,battle.diff,battle.mode,battle.season,battle.stage)],['Trocar lutador',()=>{let d={eid:battle.eid,aid:battle.aid,diff:battle.diff,mode:battle.mode,season:battle.season,stage:battle.stage};openSelect('swap',d)}],['Sair',()=>{if(mode==='campaign')openCampaign(battle.season);else screen('home')} ]])}
 function resume(){if(!battle||battle.finished)return;paused=false;clearInputs();closeModal()}
-function updateHUD(){if(!battle)return;let {p,e}=battle;for(let [pre,f] of [['p',p],['e',e]]){$(pre+'Life').style.width=clamp(f.hp/f.max*100,0,100)+'%';$(pre+'Energy').style.width=clamp(f.energy,0,100)+'%';$(pre+'Score').textContent=battle.mode==='team'&&teamMatch?'◆'.repeat(3-(pre==='p'?teamMatch.pi:teamMatch.ei))+'◇'.repeat(pre==='p'?teamMatch.pi:teamMatch.ei):'◆'.repeat(f.score)+'◇'.repeat(Math.max(0,2-f.score))} $('timer').textContent=battle.training?'∞':Math.ceil(battle.timer);$('roundLabel').textContent=battle.mode==='team'?'3 × 3':battle.boss?'FASE '+(battle.phase+1)+'/3':battle.training?'TREINO':'ROUND '+battle.round;$('comboLabel').textContent=p.combo>1&&p.comboTime>0?p.combo+' HITS!':'';$('transformHint').textContent=p.hp<=p.max*.25&&!p.usedBoost&&p.energy>=40?'AURA DISPONÍVEL!':p.boost>0?p.ch.aura.toUpperCase()+' · '+Math.ceil(p.boost)+'s':'';document.querySelector('[data-hold=special]').classList.toggle('unready',p.energy<25);document.querySelector('[data-hold=ultimate]').classList.toggle('unready',p.energy<75);document.querySelector('[data-hold=transform]').classList.toggle('unready',p.hp>p.max*.25||p.energy<40||p.usedBoost)}
+function updateHUD(){if(!battle)return;let {p,e}=battle;for(let [pre,f] of [['p',p],['e',e]]){$(pre+'Life').style.width=clamp(f.hp/f.max*100,0,100)+'%';$(pre+'Energy').style.width=clamp(f.energy,0,100)+'%';$(pre+'Score').textContent=battle.mode==='team'&&teamMatch?'◆'.repeat(3-(pre==='p'?teamMatch.pi:teamMatch.ei))+'◇'.repeat(pre==='p'?teamMatch.pi:teamMatch.ei):'◆'.repeat(f.score)+'◇'.repeat(Math.max(0,2-f.score))} $('timer').textContent=battle.training?'∞':Math.ceil(battle.timer);$('roundLabel').textContent=battle.mode==='team'?'3 × 3':battle.boss?'FASE '+(battle.phase+1)+'/3':battle.training?'TREINO':'ROUND '+battle.round;$('comboLabel').textContent=battle.mode==='team'&&e.teamDuckUntil>battle.time&&e.crouch?'RIVAL ESQUIVOU!':p.combo>1&&p.comboTime>0?p.combo+' HITS!':'';$('transformHint').textContent=p.hp<=p.max*.25&&!p.usedBoost&&p.energy>=40?'AURA DISPONÍVEL!':p.boost>0?p.ch.aura.toUpperCase()+' · '+Math.ceil(p.boost)+'s':'';document.querySelector('[data-hold=special]').classList.toggle('unready',p.energy<25);document.querySelector('[data-hold=ultimate]').classList.toggle('unready',p.energy<75);document.querySelector('[data-hold=transform]').classList.toggle('unready',p.hp>p.max*.25||p.energy<40||p.usedBoost)}
 function spawnParticles(x,y,color,n=16,power=1){for(let i=0;i<n;i++)particles.push({x,y,vx:rnd(-160,160)*power,vy:rnd(-200,150)*power,life:rnd(.18,.5),max:.5,color,size:rnd(2,6)*power});if(particles.length>260)particles.splice(0,particles.length-260)}
 function hit(att,def,raw,stun,type,color,originX=att.x){if(att.hp<=0||def.hp<=0||battle.roundOver>0||battle.ready>0||battle.finished)return;let blocking=def.guard&&def.y>=FLOOR-6&&((originX-def.x)*def.face>0);let multiplier=(att.boost>0?1.23:1)*(1+att.phase*.10);let dmg=raw*multiplier*(1-(def.ch.def-5)*.023)*(att===battle.e?enemyDamageScale(battle.diff,battle.mode,battle.boss):1);if(blocking){dmg*=type==='ultimate'?.32:.12;stun=.09;def.energy=clamp(def.energy+7,0,100);sfx('block')}else{sfx(type==='special'||type==='ultimate'?'special':'hit');def.action=null;def.vx=0;if(def===battle.e&&battle.mode==='team')stun*=Math.max(.57,1-.055*battle.diff);def.stun=Math.max(def.stun,stun);att.combo=att.comboTime>0?att.combo+1:1;att.comboTime=1.15;def.gotHit=true;shake=type==='ultimate'?15:type==='special'?9:4.5}
  def.hp=Math.max(0,def.hp-dmg);def.hit=.18;def.x=clamp(def.x+Math.sign(def.x-originX)*(blocking?8:type==='ultimate'?45:18),70,W-70);if(!blocking&&['ice','witch','armor'].includes(att.ch.kind)&&type!=='punch'&&type!=='kick')def.slow=1.5;
@@ -502,7 +502,13 @@ function fire(att,def,type){let actual=att.ch.copy!==undefined?chars[att.ch.copy
  if(['capoeira','box','wrestle','brawl','robot','stone'].includes(kind)&&type==='special'){att.x=clamp(att.x+att.face*Math.min(90,Math.max(0,Math.abs(def.x-att.x)-115)),65,W-65);if(Math.abs(def.x-att.x)<235&&Math.abs(def.y-att.y)<130)hit(att,def,m.damage*(.65+energy*.057),m.stun,type,col);spawnParticles(att.x+att.face*105,att.y-95,col,24);return}
  projectiles.push({owner:att,target:def,x:att.x+att.face*65,y:att.y-111,vx:att.face*(type==='ultimate'?720:610),r:type==='ultimate'?45:26,ttl:1.8,damage:m.damage*(.65+energy*.058),stun:m.stun,type,color:col,kind});if(type==='ultimate')shake=10
 }
-function doMove(f,k){let m=moves[k];if(!m||f.action||f.stun>0||f.cool>0||f.energy<m.cost)return false;f.energy-=m.cost;f.action=k;f.actionTime=0;f.fired=false;f.guard=false;f.pose=k;return true}
+function doMove(f,k){let m=moves[k];if(!m||f.action||f.stun>0||f.cool>0||f.energy<m.cost)return false;
+ // Track actual moves, not button presses. Varying attacks breaks the pattern.
+ if(battle.mode==='team'&&f===battle.p){
+  f.teamRepeat=f.teamLastMove===k&&battle.time-(f.teamLastMoveAt||0)<1.45?(f.teamRepeat||0)+1:1;
+  f.teamLastMove=k;f.teamLastMoveAt=battle.time;f.teamMoveSerial=(f.teamMoveSerial||0)+1;
+ }
+ f.energy-=m.cost;f.action=k;f.actionTime=0;f.fired=false;f.guard=false;f.pose=k;return true}
 function transform(f){if(f.usedBoost||f.hp>f.max*.25||f.energy<40||f.stun>0||f.action)return;f.energy-=40;f.boost=9;f.usedBoost=true;spawnParticles(f.x,f.y-90,f.ch.accent,45,1.7);shake=9;if(f===battle.p)announce(f.ch.aura,1)}
 function movement(f,controls,dt){let factor=(f.slow>0?.55:1)*(f.boost>0?1.17:1);let speed=(145+f.ch.speed*14)*factor;let d=(controls.right?1:0)-(controls.left?1:0);
  f.crouch=!!controls.crouch&&f.y>=FLOOR-1&&!f.action&&f.stun<=0;f.guard=!!controls.guard&&f.y>=FLOOR-1&&!f.action&&f.stun<=0;
@@ -519,12 +525,37 @@ function teamAI(e,p,dt){
  const actual=e.ch.copy!==undefined?chars[e.ch.copy]:e.ch;
  const meleeSpecial=['capoeira','box','wrestle','brawl','robot','stone'].includes(actual.kind);
  e.teamGuardCooldown=Math.max(0,(e.teamGuardCooldown||0)-dt);
+ e.teamReadCooldown=Math.max(0,(e.teamReadCooldown||0)-dt);
  e.aiTime-=dt;
+ // A visible duck avoids a high punch, then a normal kick can punish recovery.
+ // Only react to an observed punch windup, never to raw buttons. The reaction
+ // has a cooldown and cannot interrupt the CPU's own attack or hitstun.
+ if(e.stun>0||e.action){e.teamDuckUntil=0;e.teamCounter=false;}
+ if(e.teamDuckUntil>battle.time&&grounded&&!e.action&&e.stun<=0){
+  e.aiGuard=false;return {crouch:true};
+ }
+ if(e.teamCounter){
+  e.teamCounter=false;e.teamDuckUntil=0;e.aiTime=0;
+  if(grounded&&aligned&&d<218&&e.cool<=0&&e.stun<=0&&!e.action){
+   e.aiGuard=false;doMove(e,'kick');return {};
+  }
+ }
+ const repeatedPunch=p.teamLastMove==='punch'&&p.teamRepeat>=(diff>=5?2:3);
+ if(diff>=2.5&&repeatedPunch&&p.action==='punch'&&!p.fired&&p.actionTime>0&&p.actionTime<moves.punch.start&&
+    grounded&&aligned&&d<185&&!e.action&&e.stun<=0&&e.teamReadCooldown<=0&&e.teamReadSerial!==p.teamMoveSerial){
+  e.teamReadSerial=p.teamMoveSerial;
+  if(Math.random()<Math.min(.94,.20+.09*diff+.035*Math.min(6,p.teamRepeat-2))){
+   e.teamDuckUntil=battle.time+.16+rnd(.025,.055);
+   e.teamReadCooldown=Math.max(.56,1.12-diff*.042)+rnd(.02,.08);
+   e.teamCounter=true;e.aiGuard=false;return {crouch:true};
+  }
+ }
+
  if(e.stun>0||e.action){
   e.aiGuard=false;e.aiTime=Math.min(e.aiTime,.02);
  }else if(e.aiTime<=0){
   const wasGuard=!!e.aiGuard;e.aiGuard=false;
-  e.aiTime=Math.max(.105,.47-diff*.033)+rnd(.025,.075);
+  e.aiTime=Math.max(.08,.47-diff*.036)+rnd(.025,.065);
   const pMove=p.action&&moves[p.action];
   const windup=!!(pMove&&!p.fired&&aligned&&d<(pMove.range*1.19+35));
   const incoming=projectiles.some(pr=>pr.owner===p&&pr.vx*(e.x-pr.x)>0&&Math.abs(e.x-pr.x)<Math.abs(pr.vx)*.30&&Math.abs(pr.y-(e.y-108))<pr.r+45);
@@ -678,7 +709,7 @@ requestAnimationFrame(loop);
   // A manual update reloads the same origin, never deleting the local save.
   const updateButton=document.getElementById('updateGame');
   let registration=null;
-  const showUpdate=()=>{if(updateButton){updateButton.classList.add('new-release');updateButton.textContent='VERSÃO 0.3.3 · ↻ RECARREGAR';}};
+  const showUpdate=()=>{if(updateButton){updateButton.classList.add('new-release');updateButton.textContent='VERSÃO 0.3.4 · ↻ RECARREGAR';}};
   if(updateButton)updateButton.addEventListener('click',()=>{
     if(navigator.onLine===false){modal('↻','Sem conexão','Conecte-se à internet para procurar uma atualização. Seu progresso está salvo.',[['Entendi',closeModal,true]]);return;}
     persist();
